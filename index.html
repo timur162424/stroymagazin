@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#17251f">
+<title>СТРОЙМАРКЕТ — строительный магазин</title>
+<style>
+:root{--ink:#17251f;--muted:#718078;--green:#245b43;--lime:#d8f36a;--paper:#f5f6f1;--line:#e4e8df}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.top{background:var(--ink);color:#eaf0e9;padding:10px 5%;font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{background:#fff;padding:16px 5%;display:flex;align-items:center;gap:22px;position:sticky;top:0;z-index:5;border-bottom:1px solid var(--line)}
+.logo{font-weight:950;font-size:23px;letter-spacing:-1px;white-space:nowrap}.logo span{color:#7b9d26}
+.search{flex:1;display:flex;background:#f2f4ef;border-radius:12px;padding:4px;min-width:120px}.search input{border:0;background:transparent;padding:12px;outline:0;width:100%;min-width:0}.search button,.primary{background:var(--green);color:white;border:0;border-radius:9px;padding:11px 18px;font-weight:700}
+.cart{border:1px solid var(--line);background:white;border-radius:10px;padding:11px 15px;font-weight:700;white-space:nowrap}.count{background:var(--lime);border-radius:20px;padding:2px 7px;margin-left:5px}
+main{max-width:1260px;margin:auto;padding:28px 22px 70px}
+.hero{background:var(--ink);color:white;border-radius:22px;min-height:290px;padding:42px;display:flex;align-items:center;justify-content:space-between;overflow:hidden;position:relative}
+.hero:after{content:"";position:absolute;width:330px;height:330px;border:48px solid #354c3c;border-radius:50%;right:7%;top:-85px;opacity:.8}
+.hero-copy{position:relative;z-index:1;max-width:570px}.eyebrow{color:var(--lime);font-weight:800;font-size:12px;letter-spacing:2px;text-transform:uppercase}
+h1{font-size:clamp(34px,5vw,58px);line-height:1.02;letter-spacing:-2px;margin:14px 0}.hero p{color:#c3cec5;max-width:440px;line-height:1.6}.hero .primary{background:var(--lime);color:var(--ink);margin-top:12px;padding:14px 22px}.catalog-link{display:inline-block;text-decoration:none;position:relative;z-index:3;cursor:pointer}#catalog{scroll-margin-top:100px}
+.hero-art{z-index:1;font-size:110px;margin-right:8%;filter:drop-shadow(0 15px 20px #0005)}
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 38px}.feature{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;display:flex;gap:12px;align-items:center}.feature b{display:block;font-size:14px}.feature small{color:var(--muted)}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:34px 0 17px}.section-head h2{margin:0;font-size:27px;letter-spacing:-.7px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.catalog-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}.categories{display:flex;gap:9px;overflow:auto;padding:2px 0 7px;max-width:100%}.cat{border:1px solid var(--line);background:white;padding:10px 15px;border-radius:30px;white-space:nowrap;color:var(--ink)}.cat.active{background:var(--ink);color:white;border-color:var(--ink)}
+.sort{border:1px solid var(--line);background:#fff;border-radius:9px;padding:10px;color:var(--ink)}
+.products{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.product{background:white;border:1px solid var(--line);border-radius:16px;padding:13px;display:flex;flex-direction:column;min-width:0;transition:.2s}.product:hover{transform:translateY(-3px);box-shadow:0 12px 25px #18271b10}.photo{height:145px;border-radius:12px;background:linear-gradient(135deg,#eef1e8,#e0e7d8);display:grid;place-items:center;font-size:61px;position:relative}.tag{position:absolute;left:10px;top:10px;background:var(--lime);font-size:10px;font-weight:800;padding:5px 8px;border-radius:20px}.product h3{font-size:15px;margin:13px 0 6px;min-height:36px}.desc{font-size:12px;color:var(--muted);min-height:32px;line-height:1.45}.price-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:13px}.price{font-weight:900;font-size:18px;white-space:nowrap}.unit{font-size:11px;color:var(--muted);font-weight:400}.add{background:var(--green);color:white;border:0;border-radius:9px;padding:10px 12px;font-weight:700;white-space:nowrap}.add:hover,.primary:hover{filter:brightness(1.12)}
+.empty{grid-column:1/-1;background:white;padding:30px;text-align:center;border-radius:14px;color:var(--muted)}
+footer{background:var(--ink);color:#dce5dc;padding:30px 5%;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:13px}
+.overlay{display:none;position:fixed;inset:0;background:#0d1712a8;z-index:10;justify-content:flex-end}.overlay.show{display:flex}.drawer{background:white;width:min(440px,100%);height:100%;padding:23px;overflow:auto}.drawer-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#eef1e9;border-radius:9px;padding:8px 12px;font-size:20px}.cart-item{display:flex;justify-content:space-between;gap:12px;padding:15px 0;border-bottom:1px solid var(--line)}.cart-item small{display:block;color:var(--muted);margin-top:5px}.qty{display:flex;align-items:center;gap:8px;white-space:nowrap}.qty button{border:1px solid var(--line);background:white;border-radius:6px;width:27px;height:27px}.total{display:flex;justify-content:space-between;font-size:20px;font-weight:900;margin:22px 0}.checkout{width:100%;padding:14px}.cart-actions{display:flex;justify-content:flex-end;margin-top:10px}.clear{background:none;border:0;color:#8a5148;text-decoration:underline;font-size:12px}
+@media(max-width:900px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.hero-art{font-size:80px;margin-right:0}.features{grid-template-columns:1fr}.feature{padding:13px}}
+@media(max-width:650px){header{gap:9px;padding:13px 4%;flex-wrap:wrap}.logo{font-size:20px}.search{order:3;flex-basis:100%}.cart{margin-left:auto;padding:9px 11px}main{padding:18px 13px 50px}.hero{padding:28px 22px;min-height:270px}.hero-art{font-size:58px;position:absolute;right:13px;bottom:15px;opacity:.75}.hero-copy{max-width:100%}.hero p{max-width:290px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.product{padding:9px}.photo{height:115px;font-size:49px}.product h3{font-size:13px;min-height:34px}.price{font-size:16px}.price-row{align-items:flex-start;flex-direction:column}.add{width:100%}.section-head h2{font-size:23px}}
+@media(max-width:360px){.products{grid-template-columns:1fr}.photo{height:140px}}
+</style>
+</head>
+<body>
+<div class="top"><span>● Работаем ежедневно с 9:00 до 21:00</span><span>Доставка по городу и области · +7 (800) 555-35-35</span></div>
+<header>
+  <div class="logo">СТРОЙ<span>МАРКЕТ</span></div>
+  <div class="search"><input id="search" type="search" placeholder="Найти товар: цемент, краска, инструмент…" aria-label="Поиск товаров"><button id="searchBtn" type="button">Найти</button></div>
+  <button class="cart" id="openCart" type="button">Корзина <span class="count" id="count">0</span></button>
+</header>
+<main>
+<section class="hero">
+ <div class="hero-copy"><div class="eyebrow">Всё для ремонта и строительства</div><h1>Стройте смело.<br>Мы поможем.</h1><p>Материалы, инструменты и товары для дома — в одном месте. Подберите всё необходимое для вашего проекта.</p><a class="primary catalog-link" href="#catalog">Перейти в каталог →</a></div>
+ <div class="hero-art" aria-hidden="true">🛠️</div>
+</section>
+<div class="features">
+ <div class="feature"><span>🚚</span><div><b>Быстрая доставка</b><small>От 1 дня по городу</small></div></div>
+ <div class="feature"><span>✓</span><div><b>Проверенное качество</b><small>Товары от надёжных поставщиков</small></div></div>
+ <div class="feature"><span>₽</span><div><b>Честные цены</b><small>Выгодные предложения каждый день</small></div></div>
+</div>
+<section id="catalog">
+ <div class="section-head"><div><h2>Каталог товаров</h2><p>Материалы, инструменты, сантехника и всё для дома</p></div><span style="color:var(--muted);font-size:12px" id="resultCount"></span></div>
+ <div class="catalog-tools"><div class="categories" id="categories" aria-label="Категории товаров"></div><select class="sort" id="sort" aria-label="Сортировка"><option value="popular">Сначала популярные</option><option value="cheap">Сначала дешевле</option><option value="expensive">Сначала дороже</option><option value="name">По названию</option></select></div>
+ <div class="products" id="products"></div>
+</section>
+</main>
+<footer><div><b>СТРОЙМАРКЕТ</b><p>Строительные материалы и инструменты</p></div><div>Пн–Вс: 9:00–21:00<br>info@stroymarket.example</div><div>© 2026 СТРОЙМАРКЕТ<br><small>Демо-магазин. Цены ориентировочные, не являются офертой.</small></div></footer>
+<div class="overlay" id="overlay" aria-hidden="true"><div class="drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle"><div class="drawer-head"><h2 id="cartTitle">Ваша корзина</h2><button class="close" id="closeCart" type="button" aria-label="Закрыть корзину">×</button></div><div id="cartItems"></div><div class="cart-actions"><button class="clear" id="clearCart" type="button">Очистить корзину</button></div><div class="total"><span>Итого</span><span id="total">0 ₽</span></div><button class="primary checkout" id="checkout" type="button">Оформить заказ</button><p style="font-size:11px;color:var(--muted)">Демонстрационная корзина — реальные платежи не выполняются.</p></div></div>
+<script>
+const items = [
+{id:1,name:'Цемент М500',desc:'Мешок 50 кг · для кладки и бетона',price:650,unit:'мешок',emoji:'🧱',cat:'Стройматериалы',tag:'Хит'},
+{id:2,name:'Цемент М400',desc:'Мешок 50 кг · универсальный',price:590,unit:'мешок',emoji:'🧱',cat:'Стройматериалы'},
+{id:3,name:'Песок строительный',desc:'Фасованный мешок 40 кг',price:180,unit:'мешок',emoji:'🏖️',cat:'Стройматериалы'},
+{id:4,name:'Щебень гранитный',desc:'Фасованный мешок  песка 25 кг',price:230,unit:'мешок',emoji:'🪨',cat:'Стройматериалы'},
+{id:5,name:'Кирпич красный рядовой',desc:'Полнотелый одинарный',price:28,unit:'шт.',emoji:'🧱',cat:'Стройматериалы'},
+{id:6,name:'Кирпич облицовочный',desc:'Керамический, красный',price:48,unit:'шт.',emoji:'🧱',cat:'Стройматериалы'},
+{id:7,name:'Газобетонный блок D500',desc:'600 × 300 × 200 мм',price:240,unit:'шт.',emoji:'⬜',cat:'Стройматериалы'},
+{id:8,name:'Пеноблок 600 × 300 × 200',desc:'Стеновой блок',price:190,unit:'шт.',emoji:'⬜',cat:'Стройматериалы'},
+{id:9,name:'Кладочная смесь',desc:'Сухая смесь · мешок 25 кг',price:340,unit:'мешок',emoji:'🛍️',cat:'Стройматериалы'},
+{id:10,name:'Штукатурка гипсовая',desc:'Для внутренних работ · 30 кг',price:520,unit:'мешок',emoji:'🛍️',cat:'Стройматериалы'},
+{id:11,name:'Штукатурка цементная',desc:'Для внутренних и наружных работ · 25 кг',price:410,unit:'мешок',emoji:'🛍️',cat:'Стройматериалы'},
+{id:12,name:'Шпаклёвка финишная',desc:'Белая · мешок 20 кг',price:490,unit:'мешок',emoji:'🛍️',cat:'Стройматериалы'},
+{id:13,name:'Клей для плитки',desc:'Стандартный · 25 кг',price:390,unit:'мешок',emoji:'🛍️',cat:'Стройматериалы'},
+{id:14,name:'Монтажная пена',desc:'Профессиональная · 750 мл',price:420,unit:'баллон',emoji:'🧴',cat:'Стройматериалы'},
+{id:15,name:'Гипсокартон 12,5 мм',desc:'Лист 1200 × 2500 мм',price:430,unit:'лист',emoji:'📄',cat:'Стройматериалы'},
+{id:16,name:'Профиль направляющий',desc:'Для гипсокартона · 3 м',price:190,unit:'шт.',emoji:'📏',cat:'Стройматериалы'},
+{id:17,name:'Минеральная вата 50 мм',desc:'Утеплитель · упаковка около 5 м²',price:1050,unit:'упак.',emoji:'📦',cat:'Стройматериалы'},
+{id:18,name:'Экструдированный пенополистирол',desc:'Плита 50 мм',price:260,unit:'лист',emoji:'🟨',cat:'Стройматериалы'},
+{id:19,name:'Пароизоляционная плёнка',desc:'Рулон 1,5 × 20 м',price:890,unit:'рулон',emoji:'🧻',cat:'Стройматериалы'},
+{id:20,name:'Рубероид',desc:'Рулон 10 м²',price:650,unit:'рулон',emoji:'🧻',cat:'Стройматериалы'},
+{id:21,name:'Доска обрезная',desc:'Сосна · 25 × 150 × 6000 мм',price:520,unit:'шт.',emoji:'🪵',cat:'Пиломатериалы'},
+{id:22,name:'Брус строительный',desc:'Сосна · 100 × 100 × 6000 мм',price:1150,unit:'шт.',emoji:'🪵',cat:'Пиломатериалы'},
+{id:23,name:'Фанера ФК 10 мм',desc:'Лист 1525 × 1525 мм',price:1250,unit:'лист',emoji:'🪵',cat:'Пиломатериалы'},
+{id:24,name:'ОСП-3 9 мм',desc:'Лист 1250 × 2500 мм',price:1050,unit:'лист',emoji:'🪵',cat:'Пиломатериалы'},
+{id:25,name:'Вагонка сосновая',desc:'Класс АВ · длина 3 м',price:390,unit:'шт.',emoji:'🪚',cat:'Пиломатериалы'},
+{id:26,name:'Ламинат Дуб натуральный',desc:'32 класс · упаковка 2,1 м²',price:1590,unit:'упак.',emoji:'🪵',cat:'Отделка',tag:'Популярное'},
+{id:27,name:'Линолеум бытовой',desc:'Ширина 3 м · цена за 1 м²',price:590,unit:'м²',emoji:'🟫',cat:'Отделка'},
+{id:28,name:'Плитка керамическая',desc:'Для стен · цена за 1 м²',price:890,unit:'м²',emoji:'◻️',cat:'Отделка'},
+{id:29,name:'Керамогранит',desc:'Матовый · цена за 1 м²',price:1290,unit:'м²',emoji:'◽',cat:'Отделка'},
+{id:30,name:'Краска интерьерная',desc:'Белая матовая · 5 л',price:1450,unit:'ведро',emoji:'🪣',cat:'Отделка'},
+{id:31,name:'Краска фасадная',desc:'Атмосферостойкая ·  фасадная 10 л',price:2850,unit:'ведро',emoji:'🪣',cat:'Отделка'},
+{id:32,name:'Грунтовка глубокого проникновения',desc:'Для стен и потолков · 10 л',price:850,unit:'канистра',emoji:'🧴',cat:'Отделка'},
+{id:33,name:'Обои флизелиновые',desc:'Рулон 1,06 × 10 м',price:1350,unit:'рулон',emoji:'🎨',cat:'Отделка'},
+{id:34,name:'Клей для обоев',desc:'Для флизелиновых обоев',price:320,unit:'пачка',emoji:'📦',cat:'Отделка'},
+{id:35,name:'Плинтус напольный ПВХ',desc:'Длина 2,5 м',price:190,unit:'шт.',emoji:'📏',cat:'Отделка'},
+{id:36,name:'Потолочная плитка',desc:'Пенополистирол · упаковка 2 м²',price:480,unit:'упак.',emoji:'⬜',cat:'Отделка'},
+{id:37,name:'Герметик силиконовый',desc:'Прозрачный · 280 мл',price:390,unit:'шт.',emoji:'🧴',cat:'Отделка'},
+{id:38,name:'Затирка для швов',desc:'Влагостойкая · 2 кг',price:360,unit:'пачка',emoji:'🛍️',cat:'Отделка'},
+{id:39,name:'Перфоратор 900 Вт',desc:'Три режима · бытовой',price:5990,unit:'шт.',emoji:'🔨',cat:'Инструменты',tag:'Хит'},
+{id:40,name:'Дрель-шуруповёрт 18 В',desc:'Аккумуляторная · с кейсом',price:4990,unit:'шт.',emoji:'🪛',cat:'Инструменты'},
+{id:41,name:'Угловая шлифмашина 125 мм',desc:'Мощность 900 Вт',price:3290,unit:'шт.',emoji:'⚙️',cat:'Инструменты'},
+{id:42,name:'Электролобзик',desc:'Мощность 600 Вт',price:2890,unit:'шт.',emoji:'🪚',cat:'Инструменты'},
+{id:43,name:'Циркулярная пила',desc:'Диск 185 мм · 1200 Вт',price:5690,unit:'шт.',emoji:'⚙️',cat:'Инструменты'},
+{id:44,name:'Ручная ножовка',desc:'Полотно 500 мм',price:650,unit:'шт.',emoji:'🪚',cat:'Инструменты'},
+{id:45,name:'Молоток 500 г',desc:'Стальная головка · рукоятка фибергласс',price:590,unit:'шт.',emoji:'🔨',cat:'Инструменты'},
+{id:46,name:'Набор отвёрток',desc:'6 предметов',price:790,unit:'набор',emoji:'🪛',cat:'Инструменты'},
+{id:47,name:'Рулетка 5 м',desc:'Фиксатор ленты · прорезиненный корпус',price:350,unit:'шт.',emoji:'📏',cat:'Инструменты'},
+{id:48,name:'Уровень строительный 600 мм',desc:'Алюминиевый · 3 глазка',price:790,unit:'шт.',emoji:'📐',cat:'Инструменты'},
+{id:49,name:'Шпатель стальной 250 мм',desc:'Нержавеющее полотно',price:420,unit:'шт.',emoji:'🧰',cat:'Инструменты'},
+{id:50,name:'Кельма штукатурная',desc:'Стальная · удобная ручка',price:390,unit:'шт.',emoji:'🧱',cat:'Инструменты'},
+{id:51,name:'Валик малярный 180 мм',desc:'Для водных красок',price:320,unit:'шт.',emoji:'🖌️',cat:'Инструменты'},
+{id:52,name:'Кисти малярные набор',desc:'3 размера',price:290,unit:'набор',emoji:'🖌️',cat:'Инструменты'},
+{id:53,name:'Стремянка 5 ступеней',desc:'Алюминиевая · до 150 кг',price:4590,unit:'шт.',emoji:'🪜',cat:'Инструменты'},
+{id:54,name:'Набор свёрл по металлу',desc:'10 предметов · HSS',price:690,unit:'набор',emoji:'🔩',cat:'Инструменты'},
+{id:55,name:'Саморезы универсальные',desc:'Оцинкованные · 200 шт.',price:290,unit:'упак.',emoji:'🔩',cat:'Крепёж'},
+{id:56,name:'Саморезы по дереву',desc:'3,5 × 35 мм · 100 шт.',price:160,unit:'упак.',emoji:'🔩',cat:'Крепёж'},
+{id:57,name:'Дюбель-гвоздь',desc:'6 × 40 мм · 100 шт.',price:260,unit:'упак.',emoji:'📌',cat:'Крепёж'},
+{id:58,name:'Анкерный болт',desc:'10 × 100 мм',price:55,unit:'шт.',emoji:'🔩',cat:'Крепёж'},
+{id:59,name:'Гвозди строительные',desc:'70 мм · 1 кг',price:240,unit:'кг',emoji:'📍',cat:'Крепёж'},
+{id:60,name:'Уголок крепёжный',desc:'Оцинкованный · 90 × 90 мм',price:75,unit:'шт.',emoji:'📐',cat:'Крепёж'},
+{id:61,name:'Перфорированная монтажная лента',desc:'Ширина 20 мм · 10 м',price:390,unit:'рулон',emoji:'〰️',cat:'Крепёж'},
+{id:62,name:'Монтажная пластина',desc:'Оцинкованная · 100 × 200 мм',price:95,unit:'шт.',emoji:'▱',cat:'Крепёж'},
+{id:63,name:'Электрокабель ВВГнг 3×2,5',desc:'Медный · цена за 1 метр',price:115,unit:'м',emoji:'〰️',cat:'Электрика'},
+{id:64,name:'Электрокабель ВВГнг 3×1,5',desc:'Медный · цена за 1 метр',price:78,unit:'м',emoji:'〰️',cat:'Электрика'},
+{id:65,name:'Розетка с заземлением',desc:'Белая · скрытая установка',price:290,unit:'шт.',emoji:'🔌',cat:'Электрика'},
+{id:66,name:'Выключатель одноклавишный',desc:'Белый · скрытая установка',price:220,unit:'шт.',emoji:'💡',cat:'Электрика'},
+{id:67,name:'Автоматический выключатель 16 А',desc:'Однополюсный',price:390,unit:'шт.',emoji:'⚡',cat:'Электрика'},
+{id:68,name:'Распределительная коробка',desc:'Пластиковая · 100 × 100 мм',price:110,unit:'шт.',emoji:'⬜',cat:'Электрика'},
+{id:69,name:'Светодиодная лампа 10 Вт',desc:'Цоколь E27 · тёплый свет',price:160,unit:'шт.',emoji:'💡',cat:'Электрика'},
+{id:70,name:'Удлинитель 5 м',desc:'С заземлением · 4 розетки',price:990,unit:'шт.',emoji:'🔌',cat:'Электрика'},
+{id:71,name:'Смеситель для кухни',desc:'Хромированный · однорычажный',price:2690,unit:'шт.',emoji:'🚰',cat:'Сантехника',tag:'Новинка'},
+{id:72,name:'Смеситель для ванной',desc:'С душевым комплектом',price:3490,unit:'шт.',emoji:'🚿',cat:'Сантехника'},
+{id:73,name:'Раковина керамическая',desc:'Белая · ширина 50 см',price:2890,unit:'шт.',emoji:'🚰',cat:'Сантехника'},
+{id:74,name:'Унитаз-компакт',desc:'Белый · нижняя подводка',price:7490,unit:'шт.',emoji:'🚽',cat:'Сантехника'},
+{id:75,name:'Гибкая подводка ½" 60 см',desc:'Для воды · пара',price:320,unit:'пара',emoji:'〰️',cat:'Сантехника'},
+{id:76,name:'Труба полипропиленовая 20 мм',desc:'Для водоснабжения · 2 м',price:130,unit:'шт.',emoji:'〰️',cat:'Сантехника'},
+{id:77,name:'Шаровый кран ½"',desc:'Латунный · для воды',price:490,unit:'шт.',emoji:'🔧',cat:'Сантехника'},
+{id:78,name:'Сифон для раковины',desc:'Пластиковый · комплект',price:490,unit:'шт.',emoji:'🚰',cat:'Сантехника'},
+{id:79,name:'Душевая лейка',desc:'3 режима подачи воды',price:590,unit:'шт.',emoji:'🚿',cat:'Сантехника'},
+{id:80,name:'ПВХ труба канализационная 50 мм',desc:'Длина 1 м',price:190,unit:'шт.',emoji:'〰️',cat:'Сантехника'},
+{id:81,name:'Перчатки рабочие',desc:'Хлопковые с защитным покрытием',price:110,unit:'пара',emoji:'🧤',cat:'Спецодежда'},
+{id:82,name:'Очки защитные',desc:'Прозрачные · ударопрочные',price:290,unit:'шт.',emoji:'🥽',cat:'Спецодежда'},
+{id:83,name:'Респиратор строительный',desc:'Фильтрующий · для пыли',price:180,unit:'шт.',emoji:'😷',cat:'Спецодежда'},
+{id:84,name:'Каска защитная',desc:'Регулируемая · строительная',price:590,unit:'шт.',emoji:'⛑️',cat:'Спецодежда'},
+{id:85,name:'Жилет сигнальный',desc:'Светоотражающий · универсальный',price:450,unit:'шт.',emoji:'🦺',cat:'Спецодежда'},
+{id:86,name:'Ботинки рабочие',desc:'Защитная обувь · базовая модель',price:2490,unit:'пара',emoji:'🥾',cat:'Спецодежда'},
+{id:87,name:'Ведро строительное 12 л',desc:'Пластиковое · усиленное',price:240,unit:'шт.',emoji:'🪣',cat:'Хозтовары'},
+{id:88,name:'Таз строительный 40 л',desc:'Пластиковый · круглый',price:490,unit:'шт.',emoji:'🪣',cat:'Хозтовары'},
+{id:89,name:'Мешки для строительного мусора',desc:'Плотные · 10 штук',price:290,unit:'упак.',emoji:'🗑️',cat:'Хозтовары'},
+{id:90,name:'Тачка строительная',desc:'Одноколёсная · 100 л',price:4990,unit:'шт.',emoji:'🛒',cat:'Хозтовары'},
+{id:91,name:'Лопата штыковая',desc:'Стальная · с черенком',price:790,unit:'шт.',emoji:'⛏️',cat:'Сад и улица'},
+{id:92,name:'Грабли веерные',desc:'Металлические · с черенком',price:650,unit:'шт.',emoji:'🪴',cat:'Сад и улица'},
+{id:93,name:'Секатор садовый',desc:'Обводной · для веток',price:690,unit:'шт.',emoji:'✂️',cat:'Сад и улица'},
+{id:94,name:'Шланг поливочный 20 м',desc:'Диаметр ½ дюйма',price:1290,unit:'шт.',emoji:'💧',cat:'Сад и улица'},
+{id:95,name:'Замок навесной',desc:'Стальной · 50 мм',price:490,unit:'шт.',emoji:'🔒',cat:'Для дома'},
+{id:96,name:'Пена для очистки монтажной пены',desc:'Аэрозоль · 500 мл',price:350,unit:'баллон',emoji:'🧴',cat:'Для дома'},
+{id:97,name:'Замок дверной врезной',desc:'С комплектом ключей',price:1390,unit:'шт.',emoji:'🔐',cat:'Для дома'},
+{id:98,name:'Ручка дверная',desc:'Комплект · матовый хром',price:890,unit:'компл.',emoji:'🚪',cat:'Для дома'},
+{id:99,name:'Порог алюминиевый',desc:'Длина 90 см',price:490,unit:'шт.',emoji:'📏',cat:'Для дома'},
+{id:100,name:'Плёнка укрывная',desc:'4 × 5 м · защита от пыли и краски',price:190,unit:'шт.',emoji:'🧻',cat:'Для дома'}
+];
+
+const $ = id => document.getElementById(id);
+let category='Все товары', cart=loadCart();
+const categories=['Все товары',...new Set(items.map(item=>item.cat))];
+function loadCart(){try{const parsed=JSON.parse(localStorage.getItem('stroymarket-cart')||'{}');return parsed&&typeof parsed==='object'?parsed:{}}catch{return {}}}
+function saveCart(){try{localStorage.setItem('stroymarket-cart',JSON.stringify(cart))}catch{}}
+function money(value){return value.toLocaleString('ru-RU')+' ₽'}
+function drawCategories(){
+ $('categories').innerHTML=categories.map((name,index)=>`<button class="cat${name===category?' active':''}" type="button" data-category="${index}">${name}</button>`).join('');
+ $('categories').querySelectorAll('button').forEach(button=>button.addEventListener('click',()=>{category=categories[Number(button.dataset.category)];drawCategories();render()}));
+}
+function render(){
+ const query=$('search').value.trim().toLocaleLowerCase('ru');
+ let shown=items.filter(item=>(category==='Все товары'||item.cat===category)&&`${item.name} ${item.desc} ${item.cat}`.toLocaleLowerCase('ru').includes(query));
+ switch($('sort').value){case 'cheap':shown.sort((a,b)=>a.price-b.price);break;case 'expensive':shown.sort((a,b)=>b.price-a.price);break;case 'name':shown.sort((a,b)=>a.name.localeCompare(b.name,'ru'));break;}
+ $('resultCount').textContent=`Найдено: ${shown.length} из ${items.length}`;
+ $('products').innerHTML=shown.length?shown.map(item=>`<article class="product"><div class="photo">${item.tag?`<span class="tag">${item.tag}</span>`:''}<span aria-hidden="true">${item.emoji}</span></div><h3>${item.name}</h3><div class="desc">${item.desc}</div><div class="price-row"><div class="price">${money(item.price)}<span class="unit"> / ${item.unit}</span></div><button class="add" type="button" data-add="${item.id}">＋ В корзину</button></div></article>`).join(''):'<div class="empty">Ничего не найдено. Попробуйте изменить запрос или категорию.</div>';
+ $('products').querySelectorAll('[data-add]').forEach(button=>button.addEventListener('click',()=>add(Number(button.dataset.add))));
+}
+function add(id){if(!items.some(item=>item.id===id))return;cart[id]=(Number(cart[id])||0)+1;saveCart();updateCart()}
+function change(id,delta){const next=(Number(cart[id])||0)+delta;if(next<=0)delete cart[id];else cart[id]=next;saveCart();updateCart()}
+function updateCart(){
+ for(const id of Object.keys(cart)){if(!items.some(item=>item.id===Number(id))||!Number.isInteger(cart[id])||cart[id]<=0)delete cart[id]}
+ const entries=Object.entries(cart),count=entries.reduce((sum,[,quantity])=>sum+quantity,0);
+ $('count').textContent=count;
+ $('cartItems').innerHTML=entries.length?entries.map(([id,quantity])=>{const item=items.find(product=>product.id===Number(id));return `<div class="cart-item"><div><b>${item.name}</b><small>${money(item.price)} / ${item.unit}</small></div><div class="qty"><button type="button" data-change="${id}" data-delta="-1" aria-label="Уменьшить количество">−</button><span>${quantity}</span><button type="button" data-change="${id}" data-delta="1" aria-label="Увеличить количество">+</button></div></div>`}).join(''):'<p style="color:var(--muted);padding:20px 0">Корзина пока пуста. Добавьте товары из каталога.</p>';
+ $('cartItems').querySelectorAll('[data-change]').forEach(button=>button.addEventListener('click',()=>change(Number(button.dataset.change),Number(button.dataset.delta))));
+ const total=entries.reduce((sum,[id,quantity])=>sum+items.find(item=>item.id===Number(id)).price*quantity,0);
+ $('total').textContent=money(total);$('clearCart').disabled=!entries.length;
+}
+function openCart(){$('overlay').classList.add('show');$('overlay').setAttribute('aria-hidden','false');updateCart();$('closeCart').focus()}
+function closeCart(){$('overlay').classList.remove('show');$('overlay').setAttribute('aria-hidden','true');$('openCart').focus()}
+$('openCart').addEventListener('click',openCart);$('closeCart').addEventListener('click',closeCart);
+$('overlay').addEventListener('click',event=>{if(event.target===$('overlay'))closeCart()});
+document.addEventListener('keydown',event=>{if(event.key==='Escape'&&$('overlay').classList.contains('show'))closeCart()});
+$('search').addEventListener('input',render);$('searchBtn').addEventListener('click',render);$('sort').addEventListener('change',render);
+$('clearCart').addEventListener('click',()=>{cart={};saveCart();updateCart()});
+$('checkout').addEventListener('click',()=>alert('Это демонстрационный магазин: оформление и оплата заказа пока не подключены.'));
+drawCategories();render();updateCart();
+</script>
+</body></html>
